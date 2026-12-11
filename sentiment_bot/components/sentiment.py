@@ -19,6 +19,19 @@ from nltk.sentiment.vader import SentimentIntensityAnalyzer
 
 import logging
 
+# Hotel words that VADER misses or scores too weakly
+HOTEL_WORDS = {"slow": -1.5, "limited": -1.0, "delicious": 2.5}
+
+
+def classify(sid, text):
+    """Return (label, confidence) for a text."""
+    res = sid.polarity_scores(text)
+    # compound, not the largest of neg/neu/pos: neutral words usually outnumber the sentiment words
+    compound = res["compound"]
+    key = "pos" if compound >= 0.05 else "neg" if compound <= -0.05 else "neu"
+    return key, res[key]
+
+
 # TODO: Correctly register your component with its type
 @DefaultV1Recipe.register(
     [DefaultV1Recipe.ComponentType.ENTITY_EXTRACTOR], is_trainable=False, #model_from = "SpacyNLP",
@@ -98,14 +111,8 @@ class SentimentAnalyzer(GraphComponent, EntityExtractorMixin):
             try:
                 
                 sid = SentimentIntensityAnalyzer()
-                txt = message.get(TEXT)
-                res = sid.polarity_scores(txt)
-
-                # vader returns four polarity scores: positive, negative, neutral and compound
-                # we will remove compound polarity for the sake of simplicity
-                res.pop("compound")
-
-                key, value = max(res.items(), key=lambda x: x[1])
+                sid.lexicon.update(HOTEL_WORDS)
+                key, value = classify(sid, message.get(TEXT))
 
                 entities = [
                 {
@@ -127,3 +134,34 @@ class SentimentAnalyzer(GraphComponent, EntityExtractorMixin):
     
 #    def process(self, message: Message, **kwargs: Any) -> None:
 #        print(message.data["text"])
+
+
+# Self-check, from sentiment_bot/:  python -m components.sentiment
+if __name__ == "__main__":
+    nltk.data.path.insert(0, os.path.expanduser("~/nltk_data"))
+    original, tuned = SentimentIntensityAnalyzer(), SentimentIntensityAnalyzer()
+    tuned.lexicon.update(HOTEL_WORDS)
+    cases = [
+        ("pos", "I am great"),
+        ("neg", "I am sad"),
+        (None, "I am not sure"),
+        ("pos", "I was very happy with my stay!"),
+        ("pos", "Breakfast was delicious."),
+        ("neg", "WiFi was very slow."),
+        ("neg", "Vegetarian breakfast was very limited."),
+        ("neg", "It was a horrible experience for me. I will never recommend this hotel!"),
+        ("neu", "I stayed for two nights."),
+        (None, "It took very long to park my car."),
+        (None, "The food was great but the WiFi was slow."),
+    ]
+    failed = []
+    for expected, text in cases:
+        scores = original.polarity_scores(text)
+        scores.pop("compound")
+        before = max(scores, key=scores.get)
+        after, confidence = classify(tuned, text)
+        print(f"before={before} ({scores[before]:.2f})  after={after} ({confidence:.2f})  {text}")
+        if expected and after != expected:
+            failed.append(f"{text!r}: expected {expected}, got {after}")
+    assert not failed, "\n".join(failed)
+    print("OK")

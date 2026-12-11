@@ -6,97 +6,32 @@ stories:
   steps:
   - intent: greet
   - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: pos 
-  - action: utter_response_sentiment
-
-- story: sad path 1
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: neg
-  - slot_was_set:
-    - sentiment_type: neg
-  - action: utter_response_sentiment
-  - action: utter_did_that_help
-  - intent: affirm
-  - action: utter_bot_happy
-  - action: utter_goodbye
-
-- story: sad path 2
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: neg
-  - slot_was_set:
-    - sentiment_type: neg
-  - action: utter_response_sentiment
-  - action: utter_did_that_help
-  - intent: deny
-  - action: utter_bot_sorry
-  - action: utter_goodbye
-
-- story: neutral path 1
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: neu 
-  - action: utter_response_sentiment
-
-- story: neutral path 2
-  steps:
-  - intent: greet
-  - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: neu 
-  - action: utter_response_sentiment
-  - intent: goodbye
-  - action: utter_goodbye
-
-- story: interactive_story_1
-  steps:
-  - intent: greet
-    entities:
-    - sentiment: neu
-  - slot_was_set:
-    - sentiment_type: neu
-  - action: utter_greet
-  - intent: mood_user
-    entities:
-    - sentiment: neg
-  - slot_was_set:
-    - sentiment_type: neg
-  - action: utter_response_sentiment
-  - action: utter_did_that_help
-  - intent: goodbye
-    entities:
-    - sentiment: neu
-  - slot_was_set:
-    - sentiment_type: neu
-  - action: utter_goodbye
-  - intent: greet
-    entities:
-    - sentiment: neu
-  - slot_was_set:
-    - sentiment_type: neu
-  - action: utter_greet
-  - intent: mood_user
+  - intent: feedback
     entities:
     - sentiment: pos
-  - slot_was_set:
-    - sentiment_type: pos
-  - action: utter_response_sentiment
-  - intent: goodbye
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+  - action: action_restart
+
+- story: sad path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: feedback
+    entities:
+    - sentiment: neg
+    - service: breakfast
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+  - action: action_restart
+
+- story: neutral path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: feedback
     entities:
     - sentiment: neu
-  - slot_was_set:
-    - sentiment_type: neu
+  - action: utter_thank_you_feedback
   - action: utter_goodbye
+  - action: action_restart

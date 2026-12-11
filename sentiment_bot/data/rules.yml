@@ -2,6 +2,19 @@ version: "3.1"
 
 rules:
 
+- rule: Greet and ask for feedback
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: Thank the guest and close the conversation after any feedback
+  steps:
+  - intent: feedback
+  - action: utter_thank_you_feedback
+  - action: utter_goodbye
+  # resets the slots, so the next feedback does not reuse the previous service
+  - action: action_restart
+
 - rule: Say goodbye anytime the user says goodbye
   steps:
   - intent: goodbye

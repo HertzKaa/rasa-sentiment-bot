@@ -2,79 +2,44 @@
 #### If you want to learn more, please see the docs: https://rasa.com/docs/rasa/testing-your-assistant
 
 stories:
-- story: happy path 1
+- story: positive feedback
   steps:
   - user: |
       hello there!
     intent: greet
   - action: utter_greet
   - user: |
-      amazing
-    intent: mood_great
-  - action: utter_happy
-
-- story: happy path 2
-  steps:
-  - user: |
-      hello there!
-    intent: greet
-  - action: utter_greet
-  - user: |
-      amazing
-    intent: mood_great
-  - action: utter_happy
-  - user: |
-      bye-bye!
-    intent: goodbye
+      The [staff](service) was really helpful
+    intent: feedback
+  - action: utter_thank_you_feedback
   - action: utter_goodbye
+  - action: action_restart
 
-- story: sad path 1
+- story: negative feedback
   steps:
   - user: |
       hello
     intent: greet
   - action: utter_greet
   - user: |
-      not good
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      yes
-    intent: affirm
-  - action: utter_happy
-
-- story: sad path 2
-  steps:
-  - user: |
-      hello
-    intent: greet
-  - action: utter_greet
-  - user: |
-      not good
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      not really
-    intent: deny
+      The [WiFi](service) was terribly slow
+    intent: feedback
+  - action: utter_thank_you_feedback
   - action: utter_goodbye
+  - action: action_restart
 
-- story: sad path 3
+- story: neutral feedback
   steps:
   - user: |
       hi
     intent: greet
   - action: utter_greet
   - user: |
-      very terrible
-    intent: mood_unhappy
-  - action: utter_cheer_up
-  - action: utter_did_that_help
-  - user: |
-      no
-    intent: deny
+      I stayed for three nights
+    intent: feedback
+  - action: utter_thank_you_feedback
   - action: utter_goodbye
+  - action: action_restart
 
 - story: say goodbye
   steps:

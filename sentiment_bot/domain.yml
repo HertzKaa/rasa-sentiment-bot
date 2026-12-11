@@ -3,59 +3,52 @@ version: "3.1"
 intents:
   - greet
   - goodbye
-  - affirm
-  - deny
-  - mood_user
   - bot_challenge
   - feedback
 
 entities:
 - sentiment
+- service
+
 slots:
   sentiment_type:
     type: text
+    influence_conversation: false
     mappings:
     - type: from_entity
       entity: sentiment
   service:
     type: text
+    initial_value: service
+    influence_conversation: false
     mappings:
     - type: from_entity
       entity: service
 
 responses:
   utter_greet:
-  - text: "Hey! How are you?"
+  - text: "Hello! Could you please share your feedback on your stay in our hotel?"
 
-  utter_response_sentiment:
-  - condition:
-    - type: slot
-      name: sentiment_type
-      value: neg
-    text: "Here is something to cheer you up:"
-    image: "https://free-images.com/lg/62d1/dog_puppy_cute_adorable_0.jpg"
+  utter_thank_you_feedback:
   - condition:
     - type: slot
       name: sentiment_type
       value: pos
-    text: "Great, carry on!"
+    text: "Thank you for your feedback! We are happy to serve you."
+  - condition:
+    - type: slot
+      name: sentiment_type
+      value: neg
+    text: "Thank you for your feedback! We will try to improve our {service}."
   - condition:
     - type: slot
       name: sentiment_type
       value: neu
-    text: "Well, it's nice to meet you!"
-
-  utter_did_that_help:
-  - text: "Did that help you?"
-
-  utter_bot_happy:
-  - text: "Great, happy I could help!"
-
-  utter_bot_sorry:
-  - text: "Sorry! Hope you feel better soon!"
+    text: "Thank you for taking the time to share your thoughts."
+  - text: "Thank you for your feedback!"
 
   utter_goodbye:
-  - text: "Bye"
+  - text: "Good bye and we hope to see you again."
 
   utter_iamabot:
   - text: "I am a bot, powered by Rasa."

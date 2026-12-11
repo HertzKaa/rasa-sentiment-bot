@@ -7,81 +7,29 @@ nlu:
     - hello
     - hi
     - hello there
-    - good morning
-    - good evening
-    - moin
     - hey there
-    - let's go
-    - hey dude
+    - good morning
     - goodmorning
-    - goodevening
     - good afternoon
+    - good evening
+    - goodevening
+    - hello, I want to give some feedback
+    - hi, I would like to leave a review
+    - good morning, can I tell you something?
 
 - intent: goodbye
   examples: |
     - cu
-    - good by
-    - cee you later
-    - good night
     - bye
-    - goodbye
-    - have a nice day
-    - see you around
     - bye bye
+    - goodbye
+    - good by
+    - good night
+    - see you around
     - see you later
-
-- intent: affirm
-  examples: |
-    - yes
-    - y
-    - indeed
-    - of course
-    - that sounds good
-    - correct
-
-- intent: deny
-  examples: |
-    - no
-    - n
-    - never
-    - I don't think so
-    - don't like that
-    - no way
-    - not really
-
-- intent: mood_user
-  examples: |
-    - perfect
-    - great
-    - amazing
-    - feeling like a king
-    - wonderful
-    - I am feeling very good
-    - I am great
-    - I am amazing
-    - I am going to save the world
-    - super stoked
-    - extremely good
-    - so so perfect
-    - so good
-    - so perfect
-    - my day was horrible
-    - I am sad
-    - I don't feel very well
-    - I am disappointed
-    - super sad
-    - I'm so sad
-    - sad
-    - very sad
-    - unhappy
-    - not good
-    - not very good
-    - extremly sad
-    - so saad
-    - so sad
-    - i am not sure
-    - so far so good
-    - could have been better
+    - cee you later
+    - have a nice day
+    - thanks, bye
 
 - intent: bot_challenge
   examples: |
@@ -92,6 +40,42 @@ nlu:
 
 - intent: feedback
   examples: |
-    - [Breakfast](service) was delicious.
+    - [Breakfast](service:breakfast) was delicious.
+    - The [food](service) was great, I enjoyed the [special menu](service).
+    - There were some interesting [drinks](service) at the [bar](service) which I had never tried before.
+    - I was very happy with my stay!
+    - The location is great, very close to the city center.
+    - The [staff](service) was friendly and helpful.
+    - My [room](service) was clean and comfortable.
+    - The [pool](service) was amazing.
+    - I loved the [spa](service).
+    - [Check-in](service:check-in) was quick and easy.
+    - Everything was wonderful, I will definitely come back.
+    - The [WiFi](service) was fast and reliable.
+    - The [reception](service) team did an excellent job.
+    - We had a fantastic time at your hotel.
     - [WiFi](service) was very slow.
     - Vegetarian [breakfast](service) was very limited.
+    - It was a horrible experience for me. I will never recommend this hotel!
+    - It took very long to [park](service:parking) my car.
+    - The valet [parking](service) was very slow.
+    - My [room](service) was dirty and noisy.
+    - The [staff](service) was rude.
+    - The [food](service) was cold and tasteless.
+    - The [bathroom](service) smelled bad.
+    - The [air conditioning](service) did not work.
+    - [Check-in](service:check-in) took forever.
+    - The [shuttle](service) never arrived.
+    - The [bar](service) was too expensive.
+    - I am very disappointed with my stay.
+    - The [gym](service) was closed the whole time.
+    - The stay was okay.
+    - It was an average experience.
+    - I stayed for two nights.
+    - The [room](service) was standard.
+    - The [breakfast](service) is served from seven to ten.
+    - Nothing special to report.
+    - The [parking](service) is behind the building.
+    - It was a normal business trip.
+    - The [pool](service) is on the top floor.
+    - I have no particular comments.
